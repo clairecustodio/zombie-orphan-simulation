@@ -1,0 +1,209 @@
+
+/* 1. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. PAGE DESIGN */
+body {
+    font-family: Arial, sans-serif;
+    background: #080e1c;
+    color: white;
+    overflow: hidden;
+}
+
+/* 3. HEADER */
+header {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #9eacc5;
+    font-size: 14px;
+}
+
+/* 4. 3D SIMULATION */
+#simulation-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+}
+
+#simulation-container canvas {
+    display: block;
+}
+
+/* 5. CONTROL PANEL */
+#controls {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    width: min(90%, 750px);
+    padding: 18px;
+
+    background: rgba(19, 32, 55, 0.85);
+    border: 1px solid rgba(120, 160, 220, 0.2);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+}
+
+/* 6. BUTTONS */
+button {
+    padding: 12px 18px;
+    border: 1px solid rgba(120, 180, 255, 0.25);
+    border-radius: 8px;
+
+    background: #1b3557;
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #2860a0;
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* 7. STATUS PANEL */
+#status-panel {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    z-index: 10;
+
+    width: 260px;
+    padding: 20px;
+
+    background: rgba(19, 32, 55, 0.9);
+    border: 1px solid rgba(120, 160, 220, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+}
+
+#status-panel p {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #c7d6ed;
+    line-height: 1.5;
+}
+
+#status-panel p:last-child {
+    margin-bottom: 0;
+    color: #8fbaff;
+}
+
+/* 8. EVENT LOG */
+#event-log {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    z-index: 10;
+
+    width: 300px;
+    max-height: 230px;
+    overflow-y: auto;
+
+    padding: 18px;
+
+    background: rgba(19, 32, 55, 0.9);
+    border: 1px solid rgba(120, 160, 220, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+}
+
+#event-log h2 {
+    font-size: 15px;
+    margin-bottom: 14px;
+    color: #8fbaff;
+}
+
+#eventLog {
+    padding-left: 18px;
+}
+
+#eventLog li {
+    color: #c7d6ed;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+/* 9. SCROLLBAR */
+#event-log::-webkit-scrollbar {
+    width: 5px;
+}
+
+#event-log::-webkit-scrollbar-thumb {
+    background: #42648f;
+    border-radius: 10px;
+}
+
+/* 10. SMALL SCREENS */
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    #controls {
+        top: 100px;
+        gap: 7px;
+        padding: 12px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    #status-panel {
+        left: 10px;
+        bottom: 10px;
+        width: 45%;
+        padding: 12px;
+    }
+
+    #event-log {
+        right: 10px;
+        bottom: 10px;
+        width: 45%;
+        max-height: 180px;
+        padding: 12px;
+    }
+}

@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie & Orphan Process Simulation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1>Zombie & Orphan Process Simulation</h1>
+        <p>3D Operating System Process Visualization</p>
+    </header>
+
+    <!-- SIMULATION CONTROLS -->
+    <section id="controls">
+        <button id="terminateBtn">Terminate Child 1</button>
+        <button id="waitBtn">Call wait()</button>
+        <button id="parentBtn" disabled>Terminate Parent</button>
+        <button id="resetBtn">Reset Simulation</button>
+    </section>
+
+    <!-- PROCESS STATUS -->
+    <section id="status-panel">
+        <h2>Process Status</h2>
+        <p id="parentStatus">Parent: Running</p>
+        <p id="childStatus">Child 1: Running</p>
+        <p id="child2Status">Child 2: Running</p>
+        <p id="explanation">All processes are currently running.</p>
+    </section>
+
+    <!-- PROCESS EVENT LOG -->
+    <section id="event-log">
+        <h2>Process Event Log</h2>
+        <ul id="eventLog">
+            <li>Simulation started.</li>
+        </ul>
+    </section>
+
+    <!-- 3D SIMULATION -->
+    <main id="simulation-container"></main>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
